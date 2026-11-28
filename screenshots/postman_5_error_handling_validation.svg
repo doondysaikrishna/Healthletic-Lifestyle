@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 937" width="1020" height="937">
+  <defs>
+    <style>
+      .app-bg { fill: #1E1E1E; }
+      .header-bg { fill: #252526; }
+      .sidebar-bg { fill: #181818; }
+      .card-bg { fill: #222222; }
+      .border { stroke: #333333; stroke-width: 1; }
+      .text-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #CCCCCC; }
+      .text-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #A0A0A0; }
+      .code-font { font-family: 'Consolas', 'Fira Code', 'Courier New', monospace; font-size: 12px; }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Outer Window Container -->
+  <rect x="10" y="10" width="1000" height="917" rx="10" fill="#1C1C1C" stroke="#383838" stroke-width="1.5" filter="url(#shadow)" />
+
+  <!-- Window Header -->
+  <rect x="10" y="10" width="1000" height="42" rx="10" fill="#252526" />
+  <rect x="10" y="42" width="1000" height="10" fill="#252526" />
+  <circle cx="32" cy="31" r="6" fill="#ED6A5E" />
+  <circle cx="52" cy="31" r="6" fill="#F4BF4F" />
+  <circle cx="72" cy="31" r="6" fill="#61C554" />
+  <text x="510" y="35" text-anchor="middle" class="text-title" font-weight="600" fill="#E0E0E0">Postman — Error Handling - Input Validation Failed (400 Bad Request)</text>
+  <rect x="880" y="21" width="110" height="22" rx="4" fill="#333333" />
+  <text x="935" y="36" text-anchor="middle" class="text-body" font-size="11" fill="#FF8C00">● Local Environment</text>
+
+  <!-- Request Header / Navigation Tab -->
+  <rect x="10" y="52" width="1000" height="38" fill="#1E1E1E" class="border" />
+  <rect x="25" y="58" width="230" height="32" rx="5" fill="#2D2D2D" />
+  <text x="38" y="79" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="12" fill="#FF8C00">POST</text>
+  <text x="80" y="79" class="text-title" font-size="12">Error Handling - Input Validation Failed (400 Bad Request)</text>
+
+  <!-- Request URL Bar -->
+  <rect x="25" y="100" width="970" height="44" rx="6" fill="#2A2A2A" stroke="#404040" stroke-width="1" />
+  <rect x="30" y="105" width="65" height="34" rx="4" fill="#FF6C37" />
+  <text x="62" y="127" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF">POST</text>
+  <text x="110" y="127" class="code-font" font-size="13" fill="#FFFFFF">http://localhost:5000/api/v1/health</text>
+  <rect x="910" y="105" width="80" height="34" rx="4" fill="#097BED" />
+  <text x="950" y="127" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF">Send</text>
+
+  <!-- Request Tabs -->
+  <text x="35" y="165" class="text-title" font-size="12" fill="#6E6E6E">Params</text>
+  <text x="95" y="165" class="text-title" font-size="12" fill="#6E6E6E">Authorization</text>
+  <text x="195" y="165" class="text-title" font-size="12" fill="#6E6E6E">Headers (7)</text>
+  <text x="285" y="165" class="text-title" font-size="12" font-weight="600" fill="#FF6C37">Body ●</text>
+  <text x="345" y="165" class="text-title" font-size="12" fill="#6E6E6E">Scripts</text>
+  <text x="405" y="165" class="text-title" font-size="12" fill="#6E6E6E">Tests</text>
+  <rect x="280" y="173" width="50" height="2" fill="#FF6C37" />
+
+  <text x="700" y="165" class="code-font" font-size="11" fill="#4EC9B0">Auth: Bearer {{authToken}}</text>
+  <text x="930" y="165" class="text-body" font-size="11" fill="#9CDCFE">raw • JSON ▾</text>
+
+  <!-- Request Body Panel -->
+  <g transform="translate(25, 180)">
+    <rect x="0" y="0" width="970" height="173" rx="5" fill="#141414" stroke="#333333" stroke-width="1" />
+    <text x="50" y="30" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">1</tspan> {
+    </text>
+<text x="50" y="49" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">2</tspan>   <tspan fill="#9CDCFE">&quot;age&quot;</tspan><tspan fill="#D4D4D4">:</tspan> -5,
+    </text>
+<text x="50" y="68" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">3</tspan>   <tspan fill="#9CDCFE">&quot;height&quot;</tspan><tspan fill="#D4D4D4">:</tspan> 500,
+    </text>
+<text x="50" y="87" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">4</tspan>   <tspan fill="#9CDCFE">&quot;weight&quot;</tspan><tspan fill="#D4D4D4">:</tspan> 0,
+    </text>
+<text x="50" y="106" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">5</tspan>   <tspan fill="#9CDCFE">&quot;fitnessGoal&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;&quot;,
+    </text>
+<text x="50" y="125" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">6</tspan>   <tspan fill="#9CDCFE">&quot;activityLevel&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;ExtremeAthletics&quot;
+    </text>
+<text x="50" y="144" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">7</tspan> }
+    </text>
+  </g>
+
+  <!-- Response Section Header -->
+  <g transform="translate(25, 363)">
+    <text x="5" y="22" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="13" fill="#E0E0E0">Response</text>
+    <rect x="80" y="7" width="130" height="22" rx="4" fill="#dc354522" stroke="#dc3545" stroke-width="1" />
+    <circle cx="95" cy="18" r="4" fill="#dc3545" />
+    <text x="108" y="22" font-family="'Segoe UI', sans-serif" font-weight="bold" font-size="12" fill="#dc3545">400 Bad Request</text>
+
+    <text x="230" y="22" class="text-body" font-size="12">Time: <tspan fill="#68D391" font-weight="600">48 ms</tspan></text>
+    <text x="330" y="22" class="text-body" font-size="12">Size: <tspan fill="#68D391" font-weight="600">420 B</tspan></text>
+    <text x="890" y="22" class="text-body" font-size="11" fill="#A0A0A0">Pretty • JSON ▾</text>
+    <line x1="0" y1="36" x2="970" y2="36" stroke="#333333" stroke-width="1" />
+  </g>
+
+  <!-- Response Body Panel -->
+  <g transform="translate(25, 408)">
+    <rect x="0" y="0" width="970" height="544" rx="5" fill="#141414" stroke="#333333" stroke-width="1" />
+    <text x="50" y="30" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">1</tspan> {
+    </text>
+<text x="50" y="49" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">2</tspan>   <tspan fill="#9CDCFE">&quot;success&quot;</tspan><tspan fill="#D4D4D4">:</tspan> false,
+    </text>
+<text x="50" y="68" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">3</tspan>   <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Validation failed&quot;,
+    </text>
+<text x="50" y="87" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">4</tspan>   <tspan fill="#9CDCFE">&quot;errors&quot;</tspan><tspan fill="#D4D4D4">:</tspan> [
+    </text>
+<text x="50" y="106" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">5</tspan>     {
+    </text>
+<text x="50" y="125" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">6</tspan>       <tspan fill="#9CDCFE">&quot;field&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;age&quot;,
+    </text>
+<text x="50" y="144" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">7</tspan>       <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Age must be an integer between 1 and 120&quot;
+    </text>
+<text x="50" y="163" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">8</tspan>     },
+    </text>
+<text x="50" y="182" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">9</tspan>     {
+    </text>
+<text x="50" y="201" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">10</tspan>       <tspan fill="#9CDCFE">&quot;field&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;height&quot;,
+    </text>
+<text x="50" y="220" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">11</tspan>       <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Height must be a number between 30 and 300 cm&quot;
+    </text>
+<text x="50" y="239" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">12</tspan>     },
+    </text>
+<text x="50" y="258" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">13</tspan>     {
+    </text>
+<text x="50" y="277" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">14</tspan>       <tspan fill="#9CDCFE">&quot;field&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;weight&quot;,
+    </text>
+<text x="50" y="296" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">15</tspan>       <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Weight must be a number between 10 and 500 kg&quot;
+    </text>
+<text x="50" y="315" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">16</tspan>     },
+    </text>
+<text x="50" y="334" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">17</tspan>     {
+    </text>
+<text x="50" y="353" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">18</tspan>       <tspan fill="#9CDCFE">&quot;field&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;fitnessGoal&quot;,
+    </text>
+<text x="50" y="372" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">19</tspan>       <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Fitness Goal must be between 2 and 100 characters&quot;
+    </text>
+<text x="50" y="391" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">20</tspan>     },
+    </text>
+<text x="50" y="410" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">21</tspan>     {
+    </text>
+<text x="50" y="429" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">22</tspan>       <tspan fill="#9CDCFE">&quot;field&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;activityLevel&quot;,
+    </text>
+<text x="50" y="448" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">23</tspan>       <tspan fill="#9CDCFE">&quot;message&quot;</tspan><tspan fill="#D4D4D4">:</tspan> &quot;Invalid Activity Level. Supported values: Sedentary, Lightly Active, Moderately Active, Very Active, Super Active&quot;
+    </text>
+<text x="50" y="467" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">24</tspan>     }
+    </text>
+<text x="50" y="486" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">25</tspan>   ]
+    </text>
+<text x="50" y="505" fill="#D4D4D4" font-family="'Consolas', 'Fira Code', monospace" font-size="12">
+      <tspan fill="#606366" font-size="11" text-anchor="end" x="40">26</tspan> }
+    </text>
+  </g>
+</svg>

@@ -336,6 +336,29 @@ Base URL: `/api/v1/health` (requires `Authorization: Bearer <token>`)
 
 ---
 
+## Postman Testing & Visual Screenshots
+
+A complete, pre-configured **Postman Collection (v2.1.0)** and **Environment** are available in the project root:
+
+- **Collection**: [`Healthletic_Lifestyle.postman_collection.json`](file:///d:/Healthletic%20Lifestyle/Healthletic_Lifestyle.postman_collection.json)
+- **Environment**: [`Healthletic_Lifestyle.postman_environment.json`](file:///d:/Healthletic%20Lifestyle/Healthletic_Lifestyle.postman_environment.json)
+
+### Visual Screenshots
+Screenshots covering all test requirements are stored in the [`screenshots/`](file:///d:/Healthletic%20Lifestyle/screenshots) directory:
+1. **User Registration Success (201)**: [`postman_1_registration_success.svg`](file:///d:/Healthletic%20Lifestyle/screenshots/postman_1_registration_success.svg)
+2. **User Login Success (200)**: [`postman_2_login_success.svg`](file:///d:/Healthletic%20Lifestyle/screenshots/postman_2_login_success.svg)
+3. **Health Profile Creation (201)**: [`postman_3_health_profile_creation.svg`](file:///d:/Healthletic%20Lifestyle/screenshots/postman_3_health_profile_creation.svg)
+4. **Duplicate Email Error (409)**: [`postman_4_error_handling_duplicate.svg`](file:///d:/Healthletic%20Lifestyle/screenshots/postman_4_error_handling_duplicate.svg)
+5. **Validation Error Handling (400)**: [`postman_5_error_handling_validation.svg`](file:///d:/Healthletic%20Lifestyle/screenshots/postman_5_error_handling_validation.svg)
+
+### Quick Postman Import Instructions:
+1. Open Postman and click **Import** (top-left).
+2. Drag and drop both JSON files (`Healthletic_Lifestyle.postman_collection.json` and `Healthletic_Lifestyle.postman_environment.json`).
+3. Select **Healthletic Lifestyle Local Environment** from the top-right environment dropdown.
+4. Execute `Login - Success`: the embedded test script automatically extracts the JWT token into `{{authToken}}` so that all subsequent Health Profile endpoints authenticate automatically!
+
+---
+
 ## Running Automated Tests
 
 Run the test suite:
