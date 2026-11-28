@@ -231,6 +231,66 @@ npm run dev
 }
 ```
 
+---
+
+## Health Information Management API
+
+Base URL: `/api/v1/health` (requires `Authorization: Bearer <token>`)
+
+### Required Fields
+- **Age** (`age`): Integer between 1 and 120
+- **Height** (`height`): Number in centimeters (cm, between 30 and 300)
+- **Weight** (`weight`): Number in kilograms (kg, between 10 and 500)
+- **Fitness Goal** (`fitnessGoal`): String (2–100 chars, e.g., "Weight Loss", "Muscle Gain", "Endurance")
+- **Activity Level** (`activityLevel`): Supported values: `Sedentary`, `Lightly Active`, `Moderately Active`, `Very Active`, `Super Active`
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/v1/health` | Create or update user health information |
+| `GET` | `/api/v1/health` | Retrieve current user's health profile and computed metrics |
+| `PUT` | `/api/v1/health` | Upsert full health profile |
+| `PATCH` | `/api/v1/health` | Partial update of health profile fields |
+| `DELETE` | `/api/v1/health` | Delete health profile |
+
+#### Save Health Profile Example (`POST /api/v1/health`)
+
+**Request:**
+```json
+{
+  "age": 28,
+  "height": 178,
+  "weight": 74.5,
+  "fitnessGoal": "Weight Loss & Muscle Tone",
+  "activityLevel": "Moderately Active"
+}
+```
+
+**Response (`201 Created` / `200 OK`):**
+```json
+{
+  "success": true,
+  "message": "Health profile created successfully",
+  "data": {
+    "healthProfile": {
+      "_id": "6748530b435f21ba99d2119c",
+      "user": "67484df2435f21ba99d2112a",
+      "age": 28,
+      "height": 178,
+      "weight": 74.5,
+      "fitnessGoal": "Weight Loss & Muscle Tone",
+      "activityLevel": "Moderately Active",
+      "bmi": 23.5,
+      "bmiCategory": "Normal weight",
+      "createdAt": "2026-11-28T16:20:00.000Z",
+      "updatedAt": "2026-11-28T16:20:00.000Z"
+    }
+  }
+}
+```
+*(Includes automatically calculated **BMI** and **BMI Category** based on WHO standards).*
+
 #### Duplicate Email Response (`409 Conflict`)
 
 ```json

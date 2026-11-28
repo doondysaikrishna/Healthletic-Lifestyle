@@ -95,3 +95,54 @@ GET {{baseUrl}}/me
 Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
+### ==============================================================================
+### User Health Information Management API
+### ==============================================================================
+
+@healthUrl = http://localhost:5000/api/v1/health
+
+### 11. Create or Save User Health Information (Success 201)
+POST {{healthUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "age": 28,
+  "height": 178,
+  "weight": 74.5,
+  "fitnessGoal": "Weight Loss & Muscle Tone",
+  "activityLevel": "Moderately Active"
+}
+
+### 12. Get User Health Information (Success 200)
+GET {{healthUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### 13. Update Specific Health Fields (Success 200)
+PATCH {{healthUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "weight": 72.0,
+  "activityLevel": "Very Active"
+}
+
+### 14. Validation Error - Missing Fields (Fails with 400 Bad Request)
+POST {{healthUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "age": -1,
+  "height": 10,
+  "fitnessGoal": ""
+}
+
+### 15. Delete Health Profile (Success 200)
+DELETE {{healthUrl}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+

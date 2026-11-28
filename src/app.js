@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
+const healthRoutes = require('./routes/healthRoutes');
 const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
@@ -12,8 +13,15 @@ app.use(cors());
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Health check endpoint
+// Server system health check endpoint
 app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Healthletic Lifestyle API is healthy',
+    timestamp: new Date().toISOString()
+  });
+});
+app.get('/api/status', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'Healthletic Lifestyle API is healthy',
@@ -24,6 +32,10 @@ app.get('/api/health', (req, res) => {
 // Mount authentication routes (support both /api/v1/auth and /api/auth)
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/auth', authRoutes);
+
+// Mount health information routes
+app.use('/api/v1/health', healthRoutes);
+app.use('/api/health-profile', healthRoutes);
 
 // Catch-all 404 handler for undefined routes
 app.use((req, res) => {
