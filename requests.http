@@ -1,0 +1,51 @@
+### User Registration API Requests (REST Client / VSCode HTTP)
+
+@baseUrl = http://localhost:5000/api/v1/auth
+
+### 1. Health Check
+GET http://localhost:5000/api/health
+Content-Type: application/json
+
+### 2. Register New User (Success 201)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john.doe@example.com",
+  "password": "StrongPassword123!",
+  "phoneNumber": "+1-555-867-5309"
+}
+
+### 3. Duplicate Email Registration (Fails with 409 Conflict)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "fullName": "John Duplicate",
+  "email": "john.doe@example.com",
+  "password": "AnotherPassword456!",
+  "phoneNumber": "+1-555-999-0000"
+}
+
+### 4. Validation Error - Missing Fields (Fails with 400 Bad Request)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "fullName": "",
+  "email": "invalid-email-address",
+  "password": "123",
+  "phoneNumber": "abc"
+}
+
+### 5. Validation Error - Weak Password (Fails with 400 Bad Request)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "fullName": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "password": "weakpassword",
+  "phoneNumber": "+1234567890"
+}
