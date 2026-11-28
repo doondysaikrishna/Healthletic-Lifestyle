@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const { signToken } = require('../utils/token');
 
 /**
  * @desc    Register a new user
@@ -51,6 +52,69 @@ const register = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Authenticate user and return JWT token
+ * @route   POST /api/v1/auth/login
+ * @access  Public
+ */
+const login = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    // 1. Find user by email (case-insensitive)
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password'
+      });
+    }
+
+    // 2. Verify password against securely hashed password in database
+    const isPasswordValid = await user.comparePassword(password);
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password'
+      });
+    }
+
+    // 3. Generate secure authentication token (JWT)
+    const token = signToken({
+      id: user._id,
+      email: user.email
+    });
+
+    // 4. Return appropriate success response with user and token
+    return res.status(200).json({
+      success: true,
+      message: 'Login successful',
+      data: {
+        user,
+        token
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Get currently authenticated user profile
+ * @route   GET /api/v1/auth/me
+ * @access  Private (Requires Bearer token)
+ */
+const getMe = async (req, res) => {
+  return res.status(200).json({
+    success: true,
+    data: {
+      user: req.user
+    }
+  });
+};
+
 module.exports = {
-  register
+  register,
+  login,
+  getMe
 };

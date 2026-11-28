@@ -49,3 +49,49 @@ Content-Type: application/json
   "password": "weakpassword",
   "phoneNumber": "+1234567890"
 }
+
+### 6. User Login - Success (200 OK)
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "StrongPassword123!"
+}
+
+### Store token from login response
+@authToken = {{login.response.body.data.token}}
+
+### 7. User Login - Wrong Password (Fails with 401 Unauthorized)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "WrongPassword!"
+}
+
+### 8. User Login - Non-existent Email (Fails with 401 Unauthorized)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "nonexistent@example.com",
+  "password": "StrongPassword123!"
+}
+
+### 9. User Login - Validation Error (Fails with 400 Bad Request)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "password": ""
+}
+
+### 10. Access Protected User Profile (Requires Bearer Token)
+GET {{baseUrl}}/me
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+

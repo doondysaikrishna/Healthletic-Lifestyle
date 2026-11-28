@@ -137,6 +137,100 @@ npm run dev
 ```
 *(Notice that `password` and `__v` are omitted for security).*
 
+---
+
+### Login User
+
+- **URL**: `/api/v1/auth/login` (also supports `/api/auth/login`)
+- **Method**: `POST`
+- **Headers**: `Content-Type: application/json`
+
+#### Request Body
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `email` | `string` | Yes | Registered email address (case-insensitive) |
+| `password` | `string` | Yes | User's plaintext password |
+
+#### Example Request
+
+```json
+{
+  "email": "alex.johnson@example.com",
+  "password": "SecurePassword123!"
+}
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "_id": "67484df2435f21ba99d2112a",
+      "fullName": "Alex Johnson",
+      "email": "alex.johnson@example.com",
+      "phoneNumber": "+1-555-123-4567",
+      "createdAt": "2026-11-28T15:30:00.000Z",
+      "updatedAt": "2026-11-28T15:30:00.000Z"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  }
+}
+```
+
+#### Invalid Credentials Response (`401 Unauthorized`)
+
+```json
+{
+  "success": false,
+  "message": "Invalid email or password"
+}
+```
+
+#### Validation Error Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [
+    {
+      "field": "email",
+      "message": "Please provide a valid email address"
+    },
+    {
+      "field": "password",
+      "message": "Password is required"
+    }
+  ]
+}
+```
+
+---
+
+### Get Authenticated User Profile (Protected)
+
+- **URL**: `/api/v1/auth/me`
+- **Method**: `GET`
+- **Headers**: `Authorization: Bearer <token>`
+- **Response (`200 OK`)**:
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "_id": "67484df2435f21ba99d2112a",
+      "fullName": "Alex Johnson",
+      "email": "alex.johnson@example.com",
+      "phoneNumber": "+1-555-123-4567"
+    }
+  }
+}
+```
+
 #### Duplicate Email Response (`409 Conflict`)
 
 ```json

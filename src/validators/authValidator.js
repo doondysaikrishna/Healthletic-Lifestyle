@@ -38,6 +38,23 @@ const registerValidationRules = [
 ];
 
 /**
+ * Validation rules for user login
+ */
+const loginValidationRules = [
+  body('email')
+    .trim()
+    .notEmpty()
+    .withMessage('Email Address is required')
+    .isEmail()
+    .withMessage('Please provide a valid email address')
+    .normalizeEmail({ gmail_remove_dots: false }),
+
+  body('password')
+    .notEmpty()
+    .withMessage('Password is required')
+];
+
+/**
  * Middleware to check validation results and return formatted response
  */
 const validate = (req, res, next) => {
@@ -59,5 +76,6 @@ const validate = (req, res, next) => {
 
 module.exports = {
   registerValidationRules,
+  loginValidationRules,
   validate
 };
